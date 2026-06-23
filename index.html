@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
+
+.container{
+    width:420px;
+    max-width:100%;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+    text-align:center;
+    color:white;
+}
+
+h2{
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.8);
+}
+
+input:focus{
+    background:rgba(255,255,255,0.3);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+#result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    display:none;
+    line-height:1.8;
+}
+
+.bmi-value{
+    font-size:36px;
+    color:#FFD700;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚖️ BMI Calculator</h2>
+
+    <div class="row">
+        <input type="number" id="feet" placeholder="Height (Feet)">
+        <input type="number" id="inches" placeholder="Inches">
+    </div>
+
+    <input type="number" id="weight" placeholder="Weight (kg)">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateBMI(){
+
+    let feet = parseFloat(document.getElementById("feet").value);
+    let inches = parseFloat(document.getElementById("inches").value) || 0;
+    let weight = parseFloat(document.getElementById("weight").value);
+
+    if(!feet || !weight){
+        alert("Please enter height and weight");
+        return;
+    }
+
+    let heightCm = (feet * 30.48) + (inches * 2.54);
+    let heightM = heightCm / 100;
+
+    let bmi = weight / (heightM * heightM);
+
+    let status = "";
+
+    if(bmi < 18.5){
+        status = "🔵 Underweight";
+    }
+    else if(bmi < 25){
+        status = "🟢 Normal Weight";
+    }
+    else if(bmi < 30){
+        status = "🟠 Overweight";
+    }
+    else{
+        status = "🔴 Obese";
+    }
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").innerHTML = `
+        <strong>Height:</strong> ${feet}' ${inches}" (${heightCm.toFixed(1)} cm)<br>
+        <strong>Weight:</strong> ${weight} kg<br><br>
+
+        <strong>Your BMI</strong><br>
+        <span class="bmi-value">${bmi.toFixed(2)}</span><br>
+
+        ${status}
+    `;
+}
+</script>
+
+</body>
+</html>
